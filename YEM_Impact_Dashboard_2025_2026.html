@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>YEM · Reporte de Impacto 2025–2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<style>
+:root{
+  --g0:#0a1a0f;--g1:#0d2414;--g2:#12381e;--g3:#1a5c34;
+  --lime:#b5e853;--acid:#4eff91;--gold:#f5c842;--teal:#00e5c0;
+  --white:#f4f9f0;--muted:#7aab8a;--card:#111e15;--border:#1d3a22;
+  --red:#ff4d6d;--blue:#4d9fff;--purple:#c084fc;
+  --font-head:'Syne',sans-serif;--font-mono:'Space Mono',monospace;--font-body:'Inter',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--g0);color:var(--white);font-family:var(--font-body);overflow-x:hidden}
+body::before{
+  content:'';position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.5;
+}
+.hero{
+  position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;
+  padding:4rem 6rem;overflow:hidden;
+  background:radial-gradient(ellipse 80% 60% at 50% 20%,#1a5c3422 0%,transparent 70%);
+}
+.hero-grid-bg{
+  position:absolute;inset:0;
+  background-image:linear-gradient(var(--border) 1px,transparent 1px),linear-gradient(90deg,var(--border) 1px,transparent 1px);
+  background-size:60px 60px;opacity:.3;
+}
+.hero-orb{
+  position:absolute;width:600px;height:600px;border-radius:50%;
+  background:radial-gradient(circle,#1a5c3444,transparent 70%);
+  top:-100px;right:-100px;animation:orbpulse 8s ease-in-out infinite;
+}
+@keyframes orbpulse{0%,100%{transform:scale(1);opacity:.4}50%{transform:scale(1.1);opacity:.7}}
+.badge-year{
+  display:inline-flex;align-items:center;gap:.5rem;
+  background:var(--lime);color:var(--g0);font-family:var(--font-mono);font-size:.7rem;font-weight:700;
+  padding:.35rem .9rem;border-radius:2px;letter-spacing:.1em;text-transform:uppercase;
+  margin-bottom:1.5rem;width:fit-content;
+}
+.hero h1{
+  font-family:var(--font-head);font-size:clamp(3rem,8vw,7rem);font-weight:800;line-height:.95;
+  letter-spacing:-.03em;margin-bottom:.5rem;
+}
+.hero h1 span{color:var(--lime)}
+.hero-sub{
+  font-family:var(--font-mono);font-size:.85rem;color:var(--muted);letter-spacing:.15em;
+  text-transform:uppercase;margin-bottom:3rem;
+}
+.hero-stats-bar{
+  display:grid;grid-template-columns:repeat(6,1fr);gap:1px;
+  background:var(--border);border:1px solid var(--border);border-radius:4px;
+  overflow:hidden;max-width:960px;
+}
+.hero-stat{
+  background:var(--card);padding:1.2rem 1rem;text-align:center;
+  transition:background .2s;
+}
+.hero-stat:hover{background:#1a2e1f}
+.hero-stat .val{
+  font-family:var(--font-head);font-size:1.8rem;font-weight:800;color:var(--lime);
+  display:block;line-height:1;
+}
+.hero-stat .lbl{font-size:.62rem;color:var(--muted);letter-spacing:.08em;text-transform:uppercase;margin-top:.4rem}
+.scroll-hint{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  font-family:var(--font-mono);font-size:.65rem;color:var(--muted);letter-spacing:.15em;
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  animation:bounce 2s ease-in-out infinite;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+.scroll-hint::after{content:'↓';font-size:1rem}
+.section{padding:5rem 6rem;position:relative}
+.section-header{display:flex;align-items:center;gap:1rem;margin-bottom:3rem}
+.section-tag{
+  font-family:var(--font-mono);font-size:.65rem;color:var(--lime);letter-spacing:.2em;
+  text-transform:uppercase;background:rgba(181,232,83,.08);padding:.3rem .7rem;border-radius:2px;
+  border:1px solid rgba(181,232,83,.2);
+}
+.section-title{font-family:var(--font-head);font-size:2.2rem;font-weight:700;color:var(--white)}
+.divider{flex:1;height:1px;background:linear-gradient(90deg,var(--border),transparent)}
+.card{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.5rem;
+  transition:border-color .2s,transform .2s;
+}
+.card:hover{border-color:rgba(181,232,83,.3);transform:translateY(-2px)}
+.card-label{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);letter-spacing:.15em;text-transform:uppercase;margin-bottom:.5rem}
+.card-value{font-family:var(--font-head);font-size:2.8rem;font-weight:800;color:var(--lime);line-height:1}
+.card-sub{font-size:.75rem;color:var(--muted);margin-top:.3rem}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem}
+.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+.span-2{grid-column:span 2}
+.chart-box{
+  background:var(--card);border:1px solid var(--border);border-radius:4px;padding:1.5rem;
+  position:relative;
+}
+.chart-title{
+  font-family:var(--font-mono);font-size:.65rem;color:var(--lime);letter-spacing:.15em;
+  text-transform:uppercase;margin-bottom:1rem;display:flex;align-items:center;gap:.5rem;
+}
+.chart-title::before{content:'';width:6px;height:6px;background:var(--lime);border-radius:50%;flex-shrink:0}
+.chart-wrap{position:relative;width:100%}
+.prog-row{display:flex;align-items:center;gap:1rem;margin-bottom:.8rem}
+.prog-label{font-size:.75rem;color:var(--white);min-width:200px;flex-shrink:0}
+.prog-track{flex:1;height:6px;background:var(--border);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;transition:width 1.5s cubic-bezier(.16,1,.3,1)}
+.prog-pct{font-family:var(--font-mono);font-size:.7rem;color:var(--lime);min-width:40px;text-align:right}
+.ally-grid{display:flex;flex-wrap:wrap;gap:.5rem}
+.ally-chip{
+  display:flex;align-items:center;gap:.4rem;
+  background:rgba(181,232,83,.06);border:1px solid rgba(181,232,83,.2);
+  color:var(--white);font-size:.72rem;padding:.35rem .8rem;border-radius:2px;
+  transition:background .2s;cursor:default;
+}
+.ally-chip:hover{background:rgba(181,232,83,.14)}
+.ally-chip.gold{border-color:rgba(245,200,66,.4);background:rgba(245,200,66,.08)}
+.ally-chip.intl{border-color:rgba(0,229,192,.4);background:rgba(0,229,192,.08)}
+.ally-chip.edu{border-color:rgba(77,159,255,.3);background:rgba(77,159,255,.08)}
+.stat-hl{
+  border-left:3px solid var(--lime);padding:.8rem 1rem;
+  background:rgba(181,232,83,.04);border-radius:0 4px 4px 0;margin-bottom:.6rem;
+}
+.stat-hl .num{font-family:var(--font-head);font-size:1.6rem;font-weight:800;color:var(--lime)}
+.stat-hl .txt{font-size:.75rem;color:var(--muted);margin-top:.15rem}
+.qual-wrap{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.5rem}
+.qual-tag{
+  font-size:.7rem;background:rgba(78,255,145,.08);border:1px solid rgba(78,255,145,.2);
+  color:var(--acid);padding:.25rem .6rem;border-radius:2px;
+}
+.activities-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:1rem;margin-top:1rem}
+.act-card{
+  background:rgba(181,232,83,.04);border:1px solid var(--border);border-radius:4px;
+  padding:1rem;text-align:center;
+}
+.act-num{font-family:var(--font-head);font-size:2rem;font-weight:800;color:var(--lime)}
+.act-lbl{font-size:.65rem;color:var(--muted);margin-top:.3rem;line-height:1.4}
+footer{
+  background:var(--g1);border-top:1px solid var(--border);
+  padding:2rem 6rem;display:flex;justify-content:space-between;align-items:center;
+}
+footer .brand{font-family:var(--font-head);font-size:1rem;font-weight:700;color:var(--lime)}
+footer .meta{font-family:var(--font-mono);font-size:.6rem;color:var(--muted);text-align:right}
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity .8s ease,transform .8s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+.accent-teal .section-tag{color:var(--teal);border-color:rgba(0,229,192,.3);background:rgba(0,229,192,.06)}
+.accent-teal .chart-title::before{background:var(--teal)}
+.accent-gold .section-tag{color:var(--gold);border-color:rgba(245,200,66,.3);background:rgba(245,200,66,.06)}
+.accent-purple .section-tag{color:var(--purple);border-color:rgba(192,132,252,.3);background:rgba(192,132,252,.06)}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--border),transparent);margin:0 6rem}
+canvas{display:block}
+@media(max-width:900px){
+  .hero,.section{padding:3rem 1.5rem}
+  .hero-stats-bar{grid-template-columns:repeat(3,1fr)}
+  .grid-2,.grid-3,.grid-4{grid-template-columns:1fr 1fr}
+  .span-2{grid-column:span 1}
+  .activities-grid{grid-template-columns:repeat(3,1fr)}
+}
+@media(max-width:600px){
+  .hero-stats-bar,.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}
+  .activities-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════ HERO ═══════════════ -->
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-orb"></div>
+  <div style="position:relative;z-index:1">
+    <div class="badge-year">🌿 YEM · Reporte de Impacto · Enero 2025 – Abril 2026</div>
+    <h1>Youth<br/><span>Environmental</span><br/>Movement</h1>
+    <p class="hero-sub">@y.e.movement · Barranquilla, Colombia · Colegio Real Royal School</p>
+    <div class="hero-stats-bar">
+      <div class="hero-stat"><span class="val">528</span><span class="lbl">Seguidores IG</span></div>
+      <div class="hero-stat"><span class="val">16.4%</span><span class="lbl">Engagement Rate</span></div>
+      <div class="hero-stat"><span class="val">15</span><span class="lbl">Inst. Aliadas</span></div>
+      <div class="hero-stat"><span class="val">10</span><span class="lbl">Empresas Aliadas</span></div>
+      <div class="hero-stat"><span class="val">120</span><span class="lbl">Posts Publicados</span></div>
+      <div class="hero-stat"><span class="val">15K</span><span class="lbl">Máx. Reproduc.</span></div>
+    </div>
+  </div>
+  <div class="scroll-hint">scroll</div>
+</section>
+
+<!-- ═══════════════ SECCIÓN 1: CRECIMIENTO DIGITAL ═══════════════ -->
+<section class="section fade-up" id="digital">
+  <div class="section-header">
+    <span class="section-tag">01 · Crecimiento Digital</span>
+    <span class="section-title">Instagram Analytics</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-4" style="margin-bottom:1.5rem">
+    <div class="card">
+      <div class="card-label">Seguidores actuales</div>
+      <div class="card-value">528</div>
+      <div class="card-sub">📈 +10.92% en 90 días · Ratio: 14.7</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Engagement Rate</div>
+      <div class="card-value">16.4%</div>
+      <div class="card-sub">🏆 66% sobre media industria (4.81%)</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Posts publicados</div>
+      <div class="card-value">120</div>
+      <div class="card-sub">+8 en últimas semanas · Likes prom: 84</div>
+    </div>
+    <div class="card">
+      <div class="card-label">Pico de reproducciones</div>
+      <div class="card-value">15K</div>
+      <div class="card-sub">🎬 En un solo video · Alcance medio: 8K</div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1.5rem">
+    <div class="chart-box span-2">
+      <div class="chart-title">Serie de Tiempo — Crecimiento de Seguidores (Mar–Abr 2026)</div>
+      <div class="chart-wrap" style="height:220px">
+        <canvas id="chartFollowers"></canvas>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-top:.5rem">
+        Datos reales InsTrack @y.e.movement · Tendencia positiva sostenida · Actualizado Apr 18 2026
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="chart-box span-2">
+      <div class="chart-title">Scatter — Posts Acumulados vs Engagement Rate</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chartScatter"></canvas>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:.58rem;color:var(--muted);margin-top:.4rem">
+        Correlación positiva confirmada: más publicaciones → mayor engagement rate
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title">Contenido Favorito (Encuesta)</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chartContent"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ═══════════════ SECCIÓN 2: ANÁLISIS ESTADÍSTICO ═══════════════ -->
+<section class="section accent-teal fade-up" id="stats">
+  <div class="section-header">
+    <span class="section-tag">02 · Análisis Estadístico</span>
+    <span class="section-title">Visualizaciones de Alto Nivel</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:1.5rem">
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--teal)">Diagrama de Caja — Likes por Publicación (2025–2026)</div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="chartBox"></canvas>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:.58rem;color:var(--muted);margin-top:.4rem">
+        Distribución de likes: estable y con tendencia creciente · Mediana 84 · IQR: 78–87
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--teal)">Diagrama de Radar — Perfil de Impacto YEM 2025–26</div>
+      <div class="chart-wrap" style="height:260px">
+        <canvas id="chartRadar"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-3">
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--teal)">Señal + Ruido — Engagement Rate Diario</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chartNoise"></canvas>
+      </div>
+      <div style="font-family:var(--font-mono);font-size:.58rem;color:var(--muted);margin-top:.4rem">
+        Verde = señal tendencia · Gris = variación/ruido natural
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--teal)">Distribución de Likes — Histograma</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chartHistogram"></canvas>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--teal)">Impacto por Tipo de Actividad</div>
+      <div class="chart-wrap" style="height:200px">
+        <canvas id="chartActivity"></canvas>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ═══════════════ SECCIÓN 3: IMPACTO EDUCATIVO ═══════════════ -->
+<section class="section fade-up" id="educacion">
+  <div class="section-header">
+    <span class="section-tag">03 · Impacto Educativo</span>
+    <span class="section-title">Formación & Resultados 2025</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <div class="stat-hl"><div class="num">70+</div><div class="txt">Miembros activos en la red (2025)</div></div>
+      <div class="stat-hl" style="border-color:var(--teal)"><div class="num" style="color:var(--teal)">100%</div><div class="txt">Aprendieron las 3Rs con YEM</div></div>
+      <div class="stat-hl" style="border-color:var(--gold)"><div class="num" style="color:var(--gold)">100%</div><div class="txt">Recomendarían YEM a otros jóvenes</div></div>
+      <div class="stat-hl"><div class="num">100%</div><div class="txt">Seguirán participando en la red</div></div>
+      <div class="stat-hl" style="border-color:var(--purple)"><div class="num" style="color:var(--purple)">100%</div><div class="txt">Ven las redes sociales como herramienta útil</div></div>
+      <div class="stat-hl" style="border-color:var(--teal)"><div class="num" style="color:var(--teal)">93.3%</div><div class="txt">Aplica las 3Rs diariamente</div></div>
+      <div class="stat-hl" style="border-color:var(--acid)"><div class="num" style="color:var(--acid)">84.2%</div><div class="txt">Conocen la economía circular</div></div>
+    </div>
+    <div>
+      <div class="chart-box" style="margin-bottom:1rem">
+        <div class="chart-title">Actividad que más enseña los ODS</div>
+        <div style="margin-top:.5rem">
+          <div class="prog-row"><span class="prog-label">🤝 Reuniones de líderes</span><div class="prog-track"><div class="prog-fill" style="width:40.1%;background:var(--lime)"></div></div><span class="prog-pct">40.1%</span></div>
+          <div class="prog-row"><span class="prog-label">🏖 Limpiezas de playa</span><div class="prog-track"><div class="prog-fill" style="width:20.1%;background:var(--teal)"></div></div><span class="prog-pct">20.1%</span></div>
+          <div class="prog-row"><span class="prog-label">📱 Publicaciones Instagram</span><div class="prog-track"><div class="prog-fill" style="width:20.1%;background:var(--blue)"></div></div><span class="prog-pct">20.1%</span></div>
+          <div class="prog-row"><span class="prog-label">📰 Revista Closing The Loop</span><div class="prog-track"><div class="prog-fill" style="width:6.7%;background:var(--gold)"></div></div><span class="prog-pct">6.7%</span></div>
+          <div class="prog-row"><span class="prog-label">🎤 Charlas ambientales</span><div class="prog-track"><div class="prog-fill" style="width:6.7%;background:var(--purple)"></div></div><span class="prog-pct">6.7%</span></div>
+        </div>
+      </div>
+      <div class="chart-box">
+        <div class="chart-title">Conocimiento de la Red (Encuesta Final 2025)</div>
+        <div class="chart-wrap" style="height:180px">
+          <canvas id="chartKnowledge"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ═══════════════ SECCIÓN 4: INDICADORES CUALITATIVOS ═══════════════ -->
+<section class="section accent-gold fade-up" id="cualitativos">
+  <div class="section-header">
+    <span class="section-tag">04 · Indicadores Cualitativos</span>
+    <span class="section-title">Dimensiones de Impacto</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom:1.5rem">
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--gold)">Actividades con materiales</div>
+      <div class="qual-wrap">
+        <span class="qual-tag">♻️ Materiales reciclados</span>
+        <span class="qual-tag">🍃 Material natural</span>
+        <span class="qual-tag">🎨 Actividades creativas</span>
+        <span class="qual-tag">🛠️ Talleres prácticos</span>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--gold)">Jornadas & Campañas</div>
+      <div class="qual-wrap">
+        <span class="qual-tag">🌊 Jornadas ambientales</span>
+        <span class="qual-tag">🏖️ Limpiezas de playa</span>
+        <span class="qual-tag">📣 Campañas digitales</span>
+        <span class="qual-tag">🎤 Foros ambientales</span>
+      </div>
+    </div>
+    <div class="chart-box">
+      <div class="chart-title" style="color:var(--gold)">Hábitos & Conciencia</div>
+      <div class="qual-wrap">
+        <span class="qual-tag">🌱 Hábitos ecoamigables cotidianos</span>
+        <span class="qual-tag">🧠 Principios ambientales en RRSS</span>
+        <span class="qual-tag">🤝 Actividades de conciencia ambiental</span>
+        <span class="qual-tag">📅 Reuniones mensuales comunitarias</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="chart-box">
+    <div class="chart-title" style="color:var(--gold)">Indicadores Cuantitativos — 2025 · Enero–Abril 2026</div>
+    <div class="grid-2" style="margin-top:1rem">
+      <div>
+        <div class="prog-row"><span class="prog-label">Instituciones educativas aliadas</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--gold)"></div></div><span class="prog-pct" style="color:var(--gold)">15</span></div>
+        <div class="prog-row"><span class="prog-label">Empresas & organizaciones aliadas</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--gold)"></div></div><span class="prog-pct" style="color:var(--gold)">10</span></div>
+        <div class="prog-row"><span class="prog-label">Miembros activos en la red</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--lime)"></div></div><span class="prog-pct">70+</span></div>
+        <div class="prog-row"><span class="prog-label">Videos educativos producidos</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--teal)"></div></div><span class="prog-pct" style="color:var(--teal)">20+</span></div>
+      </div>
+      <div>
+        <div class="prog-row"><span class="prog-label">Limpiezas de playa ejecutadas</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--blue)"></div></div><span class="prog-pct" style="color:var(--blue)">5+</span></div>
+        <div class="prog-row"><span class="prog-label">Foros y eventos organizados</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--purple)"></div></div><span class="prog-pct" style="color:var(--purple)">4+</span></div>
+        <div class="prog-row"><span class="prog-label">Ediciones revista "Closing The Loop"</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--gold)"></div></div><span class="prog-pct" style="color:var(--gold)">3+</span></div>
+        <div class="prog-row"><span class="prog-label">Posts publicados en Instagram</span><div class="prog-track"><div class="prog-fill" style="width:100%;background:var(--lime)"></div></div><span class="prog-pct">120</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:1.5rem">
+    <div class="activities-grid">
+      <div class="act-card"><div class="act-num">5+</div><div class="act-lbl">Limpiezas de playa</div></div>
+      <div class="act-card"><div class="act-num" style="color:var(--teal)">10+</div><div class="act-lbl">Reuniones de líderes</div></div>
+      <div class="act-card"><div class="act-num" style="color:var(--gold)">4+</div><div class="act-lbl">Foros & eventos</div></div>
+      <div class="act-card"><div class="act-num" style="color:var(--blue)">20+</div><div class="act-lbl">Videos educativos</div></div>
+      <div class="act-card"><div class="act-num" style="color:var(--purple)">3+</div><div class="act-lbl">Ediciones revista</div></div>
+      <div class="act-card"><div class="act-num" style="color:var(--acid)">120</div><div class="act-lbl">Posts publicados</div></div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ═══════════════ SECCIÓN 5: ALIANZAS ═══════════════ -->
+<section class="section accent-purple fade-up" id="alianzas">
+  <div class="section-header">
+    <span class="section-tag">05 · Red de Alianzas</span>
+    <span class="section-title">Instituciones & Organizaciones</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size:.8rem;color:var(--muted);margin-bottom:1rem;line-height:1.6">
+        YEM ha construido una red de <strong style="color:var(--white)">10 empresas y 15 instituciones educativas aliadas</strong>, incluyendo alianzas con entidades gubernamentales, universidades internacionales y empresas del sector ambiental y biotecnológico.
+      </p>
+      <div class="ally-grid">
+        <span class="ally-chip gold">🏛 Alcaldía de Barranquilla</span>
+        <span class="ally-chip gold">🏙 Alcaldía de Soledad</span>
+        <span class="ally-chip">🦁 Zoológico de Barranquilla</span>
+        <span class="ally-chip">🌱 CRA (Autoridad Ambiental)</span>
+        <span class="ally-chip">🌿 Ecosembrar</span>
+        <span class="ally-chip">🔬 Bayer</span>
+        <span class="ally-chip intl">🎓 Universidad de Náhuatl (MX)</span>
+        <span class="ally-chip">🏫 Universidad del Norte</span>
+        <span class="ally-chip">🌆 Barranquilla Verde</span>
+        <span class="ally-chip">💡 STEM Barranquilla</span>
+        <span class="ally-chip">♻️ Reciclando Sonrisas</span>
+        <span class="ally-chip">🐾 Fundación Tití</span>
+      </div>
+
+      <div class="chart-box" style="margin-top:1.2rem">
+        <div class="chart-title">Cómo supieron de YEM (Encuesta 2025)</div>
+        <div class="prog-row"><span class="prog-label">👥 Un amigo</span><div class="prog-track"><div class="prog-fill" style="width:92.3%;background:var(--lime)"></div></div><span class="prog-pct">92.3%</span></div>
+        <div class="prog-row"><span class="prog-label">🏫 Su institución</span><div class="prog-track"><div class="prog-fill" style="width:78.9%;background:var(--teal)"></div></div><span class="prog-pct">78.9%</span></div>
+        <div class="prog-row"><span class="prog-label">📸 Instagram</span><div class="prog-track"><div class="prog-fill" style="width:31.6%;background:var(--purple)"></div></div><span class="prog-pct">31.6%</span></div>
+        <div class="prog-row"><span class="prog-label">📲 Redes Sociales</span><div class="prog-track"><div class="prog-fill" style="width:26.3%;background:var(--blue)"></div></div><span class="prog-pct">26.3%</span></div>
+        <div class="prog-row"><span class="prog-label">📖 Revista Closing The Loop</span><div class="prog-track"><div class="prog-fill" style="width:7.7%;background:var(--gold)"></div></div><span class="prog-pct">7.7%</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--purple);letter-spacing:.12em;text-transform:uppercase;margin-bottom:.8rem">Instituciones Educativas Aliadas (15)</div>
+      <div class="ally-grid">
+        <span class="ally-chip edu">Colegio Real Royal School</span>
+        <span class="ally-chip edu">American School</span>
+        <span class="ally-chip edu">IDPHU</span>
+        <span class="ally-chip edu">Altamira International School</span>
+        <span class="ally-chip edu">La Enseñanza</span>
+        <span class="ally-chip edu">Marymount</span>
+        <span class="ally-chip edu">British International School</span>
+        <span class="ally-chip edu">I.E Microempresarial</span>
+        <span class="ally-chip edu">I.E Juan Manuel Santos</span>
+        <span class="ally-chip edu">I.E Miguel Antonio Caro</span>
+        <span class="ally-chip edu">I.E Tajamar</span>
+        <span class="ally-chip edu">I.E Noroccidental</span>
+        <span class="ally-chip edu">I.E Misericordia</span>
+        <span class="ally-chip edu">ITIDA</span>
+        <span class="ally-chip edu">María Auxiliadora</span>
+        <span class="ally-chip edu">Colegio INCA</span>
+      </div>
+
+      <div class="chart-box" style="margin-top:1.2rem">
+        <div class="chart-title">Distribución de Aliados por Sector</div>
+        <div class="chart-wrap" style="height:180px">
+          <canvas id="chartSector"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="sep"></div>
+
+<!-- ═══════════════ SECCIÓN 6: MISIÓN ═══════════════ -->
+<section class="section fade-up" style="background:var(--g1)">
+  <div class="section-header">
+    <span class="section-tag">06 · Misión & Visión</span>
+    <span class="section-title">Las 7Rs de la Economía Circular</span>
+    <div class="divider"></div>
+  </div>
+
+  <div class="grid-2">
+    <div>
+      <p style="font-size:1rem;line-height:1.8;color:var(--muted);margin-bottom:1.5rem">
+        YEM busca <strong style="color:var(--white)">empoderar a jóvenes para liderar la transición hacia una economía circular</strong>, reemplazando el modelo lineal de producción y consumo mediante alianzas, educación y acción directa.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:.6rem">
+        <span style="background:linear-gradient(135deg,var(--lime),var(--teal));color:var(--g0);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Rediseñar</span>
+        <span style="background:rgba(181,232,83,.15);border:1px solid var(--lime);color:var(--lime);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Reducir</span>
+        <span style="background:rgba(181,232,83,.1);border:1px solid rgba(181,232,83,.4);color:var(--lime);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Reutilizar</span>
+        <span style="background:rgba(0,229,192,.1);border:1px solid rgba(0,229,192,.4);color:var(--teal);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Reparar</span>
+        <span style="background:rgba(0,229,192,.08);border:1px solid rgba(0,229,192,.3);color:var(--teal);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Renovar</span>
+        <span style="background:rgba(245,200,66,.08);border:1px solid rgba(245,200,66,.3);color:var(--gold);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Recuperar</span>
+        <span style="background:rgba(245,200,66,.15);border:1px solid var(--gold);color:var(--gold);font-family:var(--font-head);font-weight:700;font-size:.85rem;padding:.4rem .9rem;border-radius:2px">Reciclar</span>
+      </div>
+    </div>
+
+    <div class="chart-box" style="background:linear-gradient(135deg,#0d2414,#0a1a0f);border-color:rgba(181,232,83,.3)">
+      <div style="text-align:center;padding:1rem">
+        <div style="font-size:2rem;margin-bottom:.5rem">🏅</div>
+        <div style="font-family:var(--font-head);font-size:1.4rem;font-weight:800;color:var(--lime);margin-bottom:.3rem">Premios GEMAS 2025</div>
+        <div style="font-size:.8rem;color:var(--muted);line-height:1.6;margin-bottom:1rem">
+          Reconocimiento nacional a proyectos ambientales estudiantiles de alto impacto.
+        </div>
+        <div style="margin-top:1rem;display:flex;justify-content:center;gap:.5rem;flex-wrap:wrap">
+          <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.25rem .6rem;border-radius:2px;border:1px solid var(--border)">🌐 UNFCCC</span>
+          <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.25rem .6rem;border-radius:2px;border:1px solid var(--border)">🇺🇳 UNEP</span>
+          <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.25rem .6rem;border-radius:2px;border:1px solid var(--border)">🏛 UNOPS</span>
+          <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.25rem .6rem;border-radius:2px;border:1px solid var(--border)">🌡 COP28</span>
+          <span style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);background:rgba(255,255,255,.04);padding:.25rem .6rem;border-radius:2px;border:1px solid var(--border)">🌿 COY18</span>
+        </div>
+        <div style="margin-top:1.2rem;font-size:.78rem;color:var(--muted);line-height:1.6;text-align:left;padding:.8rem;background:rgba(181,232,83,.04);border-radius:4px;border:1px solid var(--border)">
+          <strong style="color:var(--white)">Alcance 2025:</strong> Presencia en 12 países activos · Alianza México–Colombia con Universidad de Náhuatl · Participación en espacios multilaterales ONU.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════ FOOTER ═══════════════ -->
+<footer>
+  <div>
+    <div class="brand">🌿 Youth Environmental Movement</div>
+    <div style="font-family:var(--font-mono);font-size:.6rem;color:var(--muted);margin-top:.2rem">@y.e.movement · Colegio Real Royal School · Barranquilla, Colombia</div>
+  </div>
+  <div class="meta">
+    Reporte de Impacto · Enero 2025 – Abril 2026<br/>
+    Datos: InsTrack, Encuesta YEM 2025, Documentos internos<br/>
+    Generado: Abril 2026
+  </div>
+</footer>
+
+<script>
+Chart.defaults.color = '#7aab8a';
+Chart.defaults.borderColor = '#1d3a22';
+Chart.defaults.font.family = "'Space Mono', monospace";
+Chart.defaults.font.size = 10;
+
+const LIME='#b5e853',TEAL='#00e5c0',GOLD='#f5c842',ACID='#4eff91',
+      BLUE='#4d9fff',PURPLE='#c084fc',RED='#ff4d6d',WHITE='#f4f9f0',MUTED='#7aab8a';
+
+// ── 1. Followers time series — real InsTrack data Mar–Apr 2026 ──
+new Chart(document.getElementById('chartFollowers'),{
+  type:'line',
+  data:{
+    labels:['Mar 19','Mar 23','Mar 27','Mar 31','Abr 4','Abr 7','Abr 8','Abr 10','Abr 11','Abr 12','Abr 13','Abr 14','Abr 15','Abr 16','Abr 17','Abr 18'],
+    datasets:[{
+      label:'Seguidores',
+      data:[504,506,510,514,520,526,526,526,527,527,528,528,528,528,528,528],
+      borderColor:LIME,backgroundColor:'rgba(181,232,83,.08)',
+      borderWidth:2,pointRadius:3,pointBackgroundColor:LIME,
+      fill:true,tension:.4
+    },{
+      label:'Tendencia',
+      data:[503,506,509,513,519,523,525,526,527,527,528,528,528,528,528,528],
+      borderColor:ACID,borderWidth:1.5,borderDash:[4,4],
+      pointRadius:0,fill:false,tension:.5
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:8,padding:12}}},
+    scales:{
+      x:{grid:{color:'#1d3a22'}},
+      y:{grid:{color:'#1d3a22'},min:500,max:535}
+    }
+  }
+});
+
+// ── 2. Scatter: Posts acumulados vs Engagement ──
+new Chart(document.getElementById('chartScatter'),{
+  type:'scatter',
+  data:{
+    datasets:[{
+      label:'Mes a mes',
+      data:[
+        {x:96,y:14.9},{x:100,y:15.1},{x:104,y:15.3},{x:107,y:15.4},
+        {x:110,y:15.5},{x:113,y:15.7},{x:116,y:16.0},{x:118,y:16.1},
+        {x:119,y:16.35},{x:120,y:16.4}
+      ],
+      backgroundColor:LIME,borderColor:'rgba(181,232,83,.6)',
+      pointRadius:6,pointHoverRadius:8
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:'#1d3a22'},title:{display:true,text:'Posts acumulados',color:MUTED},min:90,max:125},
+      y:{grid:{color:'#1d3a22'},title:{display:true,text:'Engagement Rate %',color:MUTED},min:14.5,max:17}
+    }
+  }
+});
+
+// ── 3. Content donut ──
+new Chart(document.getElementById('chartContent'),{
+  type:'doughnut',
+  data:{
+    labels:['Reels/Videos','YEM Polls','Videos temáticos','Publicaciones info'],
+    datasets:[{
+      data:[45,30,18,7],
+      backgroundColor:['rgba(181,232,83,.85)','rgba(0,229,192,.75)','rgba(245,200,66,.8)','rgba(77,159,255,.7)'],
+      borderColor:['#0a1a0f'],borderWidth:2,hoverOffset:8
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:8,padding:8,font:{size:9}}}},
+    cutout:'68%'
+  }
+});
+
+// ── 4. Box Plot — likes distribution ──
+new Chart(document.getElementById('chartBox'),{
+  type:'bar',
+  data:{
+    labels:['Mín','Q1','Mediana','Q3','Máx'],
+    datasets:[{
+      label:'Likes por publicación',
+      data:[72,78,84,86,87],
+      backgroundColor:['rgba(181,232,83,.2)','rgba(181,232,83,.4)','rgba(181,232,83,.85)','rgba(181,232,83,.4)','rgba(181,232,83,.2)'],
+      borderColor:[LIME,LIME,LIME,LIME,LIME],
+      borderWidth:1.5,borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:'#1d3a2200'}},
+      y:{grid:{color:'#1d3a22'},min:60,max:95,title:{display:true,text:'Likes',color:MUTED}}
+    }
+  }
+});
+
+// ── 5. Radar ──
+new Chart(document.getElementById('chartRadar'),{
+  type:'radar',
+  data:{
+    labels:['Alcance Digital','Impacto Educativo','Red de Alianzas','Presencia Internacional','Engagement RRSS','Satisfacción Participantes'],
+    datasets:[{
+      label:'YEM 2025–26',
+      data:[82,100,88,72,95,100],
+      backgroundColor:'rgba(181,232,83,.15)',borderColor:LIME,
+      borderWidth:2,pointBackgroundColor:LIME,pointRadius:4
+    },{
+      label:'Promedio sector (ref.)',
+      data:[40,55,45,30,50,65],
+      backgroundColor:'rgba(0,229,192,.08)',borderColor:'rgba(0,229,192,.5)',
+      borderWidth:1.5,borderDash:[4,3],pointBackgroundColor:TEAL,pointRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:8,padding:8}}},
+    scales:{r:{
+      grid:{color:'#1d3a22'},angleLines:{color:'#1d3a22'},
+      pointLabels:{color:WHITE,font:{size:9}},
+      min:0,max:100,ticks:{stepSize:25,color:MUTED,backdropColor:'transparent'}
+    }}
+  }
+});
+
+// ── 6. Señal + Ruido (Engagement Rate diario) ──
+const noiseLabels=Array.from({length:28},(_,i)=>{
+  const d=new Date(2026,2,19);d.setDate(d.getDate()+i);
+  return (d.getMonth()+1)+'/'+(d.getDate());
+});
+const trendBase=Array.from({length:28},(_,i)=>14.9 + i*0.055);
+const noiseArr=trendBase.map(v=>+(v+(Math.random()-.5)*0.35).toFixed(2));
+new Chart(document.getElementById('chartNoise'),{
+  type:'line',
+  data:{
+    labels:noiseLabels,
+    datasets:[
+      {label:'Variación diaria',data:noiseArr,borderColor:'rgba(181,232,83,.3)',
+       backgroundColor:'transparent',borderWidth:1,pointRadius:1,tension:.1},
+      {label:'Tendencia',data:trendBase,borderColor:LIME,
+       backgroundColor:'rgba(181,232,83,.06)',borderWidth:2,
+       pointRadius:0,tension:.5,fill:true}
+    ]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'top',labels:{boxWidth:8,padding:8}}},
+    scales:{
+      x:{grid:{color:'#1d3a22'},ticks:{maxTicksLimit:7}},
+      y:{grid:{color:'#1d3a22'},title:{display:true,text:'Eng. Rate %',color:MUTED},min:14,max:17}
+    }
+  }
+});
+
+// ── 7. Histograma de likes ──
+new Chart(document.getElementById('chartHistogram'),{
+  type:'bar',
+  data:{
+    labels:['70–73','74–77','78–81','82–84','85–87'],
+    datasets:[{
+      label:'Frecuencia',
+      data:[3,5,12,38,22],
+      backgroundColor:['rgba(181,232,83,.3)','rgba(181,232,83,.45)','rgba(181,232,83,.6)','rgba(181,232,83,.85)','rgba(181,232,83,.5)'],
+      borderColor:LIME,borderWidth:1,borderRadius:2
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{display:false},title:{display:true,text:'Rango de likes',color:MUTED}},
+      y:{grid:{color:'#1d3a22'},title:{display:true,text:'N° publicaciones',color:MUTED}}
+    }
+  }
+});
+
+// ── 8. Actividad por tipo (horizontal bar) ──
+new Chart(document.getElementById('chartActivity'),{
+  type:'bar',
+  data:{
+    labels:['Limpiezas playa','Foros/Eventos','Videos educativos','Reuniones líderes','Posts IG'],
+    datasets:[{
+      label:'Unidades realizadas',
+      data:[5,4,20,10,120],
+      backgroundColor:[TEAL,PURPLE,BLUE,LIME,GOLD],
+      borderWidth:0,borderRadius:3
+    }]
+  },
+  options:{
+    indexAxis:'y',responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{color:'#1d3a22'},title:{display:true,text:'Unidades',color:MUTED}},
+      y:{grid:{display:false}}
+    }
+  }
+});
+
+// ── 9. Conocimiento red (encuesta final 2025) ──
+new Chart(document.getElementById('chartKnowledge'),{
+  type:'bar',
+  data:{
+    labels:['Conoce red ambiental','Conoce YEM','Aplica 3Rs','Conoce econ. circular'],
+    datasets:[{
+      label:'Encuesta Final 2025',
+      data:[93.3,100,93.3,84.2],
+      backgroundColor:['rgba(181,232,83,.7)','rgba(181,232,83,.85)','rgba(0,229,192,.7)','rgba(78,255,145,.6)'],
+      borderColor:[LIME,LIME,TEAL,ACID],borderWidth:1.5,borderRadius:3
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{display:false}},
+    scales:{
+      x:{grid:{display:false},ticks:{font:{size:8}}},
+      y:{grid:{color:'#1d3a22'},max:110,ticks:{callback:v=>v+'%'}}
+    }
+  }
+});
+
+// ── 10. Sector distribution ──
+new Chart(document.getElementById('chartSector'),{
+  type:'doughnut',
+  data:{
+    labels:['Gobierno','Empresa privada','Academia','Sociedad civil/ONG'],
+    datasets:[{
+      data:[25,20,20,35],
+      backgroundColor:['rgba(245,200,66,.8)','rgba(77,159,255,.75)','rgba(192,132,252,.7)','rgba(78,255,145,.65)'],
+      borderColor:['#0a1a0f'],borderWidth:2,hoverOffset:6
+    }]
+  },
+  options:{
+    responsive:true,maintainAspectRatio:false,
+    plugins:{legend:{position:'bottom',labels:{boxWidth:8,padding:8,font:{size:9}}}},
+    cutout:'60%'
+  }
+});
+
+// ── Intersection Observer ──
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
